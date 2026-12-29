@@ -2645,7 +2645,7 @@ html.notice-open body {
 	gap: 2px;
 }
 
-.store-notice-details span {
+.store-notice-details li > span {
 	font: 700 10px/1 Manrope, sans-serif;
 	letter-spacing: 0.16em;
 	text-transform: uppercase;
@@ -2653,9 +2653,16 @@ html.notice-open body {
 }
 
 .store-notice-details a,
-.store-notice-details strong {
+.store-notice-details strong,
+.store-notice-phones {
 	font: 700 16px/1.4 Manrope, sans-serif;
 	color: var(--navy);
+}
+
+.store-notice-phones {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 2px;
 }
 
 .store-notice-details a:hover {

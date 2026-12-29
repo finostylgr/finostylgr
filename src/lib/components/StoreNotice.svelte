@@ -2,7 +2,7 @@
 	import { onMount, tick } from 'svelte';
 	import { storeNotice, stores } from '$lib/site.js';
 
-	const storageKey = 'finostyl-notice-thyssou-17';
+	const storageKey = 'finostyl-notice-thyssou-17-v2';
 	const maps = stores[0]?.maps;
 
 	let dialog = $state(null);
@@ -71,6 +71,13 @@
 			<p class="store-notice-intro">{storeNotice.intro}</p>
 			<p class="store-notice-copy">{storeNotice.service}</p>
 
+			<div class="store-notice-delivery">
+				<p class="store-notice-delivery-title">{storeNotice.deliveryTitle}</p>
+				<p>
+					{storeNotice.delivery}
+				</p>
+			</div>
+
 			<ul class="store-notice-details">
 				<li>
 					<span>{storeNotice.addressLabel}</span>
@@ -82,16 +89,14 @@
 				</li>
 				<li>
 					<span>{storeNotice.phoneLabel}</span>
-					<a href="tel:{storeNotice.phoneTel}">{storeNotice.phoneDisplay}</a>
+					<p class="store-notice-phones">
+						{#each storeNotice.phones as phone, index}
+							{#if index > 0}<span aria-hidden="true"> · </span>{/if}
+							<a href="tel:{phone.tel}">{phone.display}</a>
+						{/each}
+					</p>
 				</li>
 			</ul>
-
-			<div class="store-notice-delivery">
-				<p class="store-notice-delivery-title">{storeNotice.deliveryTitle}</p>
-				<p>
-					{storeNotice.delivery}
-				</p>
-			</div>
 
 			<p class="store-notice-thanks">{storeNotice.thanks}</p>
 		</div>
