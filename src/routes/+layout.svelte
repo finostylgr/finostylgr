@@ -3,6 +3,7 @@
 	import { bubbles, site } from '$lib/site.js';
 	import Header from '$lib/components/Header.svelte';
 	import Footer from '$lib/components/Footer.svelte';
+	import StoreNotice from '$lib/components/StoreNotice.svelte';
 	import '../app.css';
 
 	let { children } = $props();
@@ -35,3 +36,5 @@
 	</main>
 	<Footer />
 </div>
+
+<StoreNotice />

@@ -2556,6 +2556,182 @@ section[id] {
 	}
 }
 
+html.notice-open,
+html.notice-open body {
+	overflow: hidden;
+}
+
+.store-notice {
+	width: min(560px, calc(100vw - 32px));
+	max-width: calc(100vw - 32px);
+	max-height: calc(100dvh - 32px);
+	margin: auto;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: var(--navy);
+}
+
+.store-notice::backdrop {
+	background: rgba(16, 31, 60, 0.62);
+	backdrop-filter: blur(8px);
+}
+
+.store-notice-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	max-height: calc(100dvh - 32px);
+	overflow: hidden;
+	padding: 28px 24px 22px;
+	background: var(--paper);
+	border: 1px solid rgba(22, 41, 74, 0.1);
+	box-shadow: 0 24px 60px rgba(16, 31, 60, 0.28);
+}
+
+.store-notice-body {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	min-height: 0;
+	overflow: auto;
+	padding-right: 4px;
+	-webkit-overflow-scrolling: touch;
+}
+
+.store-notice-close {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	display: inline-grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	border: 0;
+	background: transparent;
+	color: var(--navy);
+}
+
+.store-notice-close svg {
+	width: 18px;
+	height: 18px;
+}
+
+.store-notice h2 {
+	padding-right: 36px;
+	font: 400 clamp(24px, 5vw, 32px) / 1.15 Newsreader, Georgia, serif;
+	letter-spacing: -0.02em;
+	text-wrap: balance;
+}
+
+.store-notice-intro,
+.store-notice-copy,
+.store-notice-delivery p,
+.store-notice-thanks {
+	font: 400 15px/1.65 Manrope, sans-serif;
+	color: rgba(22, 41, 74, 0.78);
+	text-wrap: pretty;
+}
+
+.store-notice-details {
+	display: grid;
+	gap: 10px;
+	padding: 14px 16px;
+	background: var(--mist);
+}
+
+.store-notice-details li {
+	display: grid;
+	gap: 2px;
+}
+
+.store-notice-details span {
+	font: 700 10px/1 Manrope, sans-serif;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--orange-deep);
+}
+
+.store-notice-details a,
+.store-notice-details strong {
+	font: 700 16px/1.4 Manrope, sans-serif;
+	color: var(--navy);
+}
+
+.store-notice-details a:hover {
+	color: var(--orange-deep);
+}
+
+.store-notice-delivery {
+	padding: 14px 16px;
+	border-left: 3px solid var(--orange);
+	background: rgba(245, 130, 31, 0.08);
+}
+
+.store-notice-delivery-title {
+	margin-bottom: 6px;
+	font: 700 13px/1.3 Manrope, sans-serif !important;
+	color: var(--navy) !important;
+}
+
+.store-notice-thanks {
+	font-weight: 600;
+	color: var(--navy);
+}
+
+.store-notice-actions {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+	flex: none;
+	margin-top: 16px;
+	padding-top: 4px;
+	background: var(--paper);
+}
+
+.store-notice-actions .btn {
+	width: 100%;
+}
+
+@media (max-width: 639px) {
+	.store-notice {
+		width: calc(100vw - 20px);
+		max-width: calc(100vw - 20px);
+		max-height: calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+	}
+
+	.store-notice-card {
+		max-height: calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+		padding: 24px 16px calc(16px + env(safe-area-inset-bottom));
+	}
+
+	.store-notice-body {
+		gap: 12px;
+	}
+
+	.store-notice-intro,
+	.store-notice-copy,
+	.store-notice-delivery p,
+	.store-notice-thanks {
+		font-size: 14px;
+		line-height: 1.6;
+	}
+
+	.store-notice-actions {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-height: 520px) {
+	.store-notice-card {
+		padding-top: 20px;
+	}
+
+	.store-notice h2 {
+		font-size: 22px;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,
