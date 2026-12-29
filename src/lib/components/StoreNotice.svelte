@@ -1,9 +1,8 @@
 <script>
 	import { onMount, tick } from 'svelte';
-	import { storeNotice, stores } from '$lib/site.js';
+	import { storeNotice } from '$lib/site.js';
 
-	const storageKey = 'finostyl-notice-thyssou-17-v2';
-	const maps = stores[0]?.maps;
+	const storageKey = 'finostyl-notice-thyssou-17-v3';
 
 	let dialog = $state(null);
 	let open = $state(false);
@@ -79,14 +78,6 @@
 			</div>
 
 			<ul class="store-notice-details">
-				<li>
-					<span>{storeNotice.addressLabel}</span>
-					{#if maps}
-						<a href={maps} target="_blank" rel="noopener noreferrer">{storeNotice.address}</a>
-					{:else}
-						<strong>{storeNotice.address}</strong>
-					{/if}
-				</li>
 				<li>
 					<span>{storeNotice.phoneLabel}</span>
 					<p class="store-notice-phones">
